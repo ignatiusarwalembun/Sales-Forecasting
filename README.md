@@ -78,7 +78,9 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open http://127.0.0.1:8501. On Windows, the included START_WINDOWS.bat can set up the environment and launch the app.
+Open http://127.0.0.1:8501. On Windows, the included `START_WINDOWS.bat` can set up the environment and launch the app.
+
+**Try without downloading Kaggle data:** select Company data, download the [synthetic sample CSV](dashboard/sample.csv), upload it, enter a company name, inspect the available series and click **Train & Forecast**. The sample is generated for software testing; its results are not the Favorita benchmark.
 
 For the Favorita demo, obtain the dataset from the official competition page under its applicable rules, then place train.csv, stores.csv and holidays_events.csv in data/. The full raw dataset, trained pickle files and saved runs are deliberately excluded from public distribution. Use your own CSV/XLSX for business data; the model trains locally.
 
@@ -92,6 +94,29 @@ date,sales,branch,product
 ```
 
 The example is illustrative and too short for training. Required: date (YYYY-MM-DD), sales (nonnegative numeric, consistent unit). Branch and product are optional. Use at least 118, 146 or 210 calendar days for 7-, 14- or 30-day forecasts respectively; 6–12 months or more is preferable. Missing records are not necessarily zero sales. Verify stockouts, closures, returns and duplicate transactions before training.
+
+## Repository layout
+
+```text
+Sales-Forecasting/
+├── app.py                  # local HTTP application and export endpoints
+├── src/
+│   ├── forecast.py         # V4 model selection, training and evaluation
+│   ├── forecast_v1.py      # Phase 05 baseline and shared preprocessing
+│   └── business.py         # ingestion, series selection and saved runs
+├── dashboard/
+│   ├── index.html          # English responsive dashboard
+│   ├── options.json        # demo store/category selectors
+│   └── sample.csv          # synthetic example, not Favorita data
+├── data/README.md          # official dataset setup
+├── reports/v4_benchmark.md # aggregate benchmark and limitations
+├── benchmark_v4.py         # reproduce the selected historical benchmark
+├── tests/test_forecast.py  # local smoke tests with synthetic data
+├── requirements.txt
+└── START_WINDOWS.bat
+```
+
+Run the synthetic smoke tests with `python -m unittest discover -s tests -v`. To reproduce the historical benchmark after obtaining the required data, run `python benchmark_v4.py` from the repository root. Results depend on dependency versions and the input data.
 
 ## Technology
 
